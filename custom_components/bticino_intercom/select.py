@@ -33,7 +33,9 @@ from .const import DEFAULT_DND_DURATION_MINUTES, DND_DURATION_STORE, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-SCAN_INTERVAL = timedelta(seconds=30)
+# casa: 30 s → 10 min. Ogni lettura è una chiamata all'API Netatmo e con i termostati dello stesso
+# account si sforava il limite (429, 28/11/2026). Dopo un comando lo stato si rilegge subito comunque.
+SCAN_INTERVAL = timedelta(minutes=10)
 
 OPTION_RINGTONE_ON = "ringtone_on"
 OPTION_TEMPORARILY_MUTED = "temporarily_muted"
